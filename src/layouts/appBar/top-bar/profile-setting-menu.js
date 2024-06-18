@@ -1,5 +1,7 @@
 /* eslint-disable jsx-a11y/alt-text */
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Box,
   IconButton,
@@ -9,9 +11,8 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { Link, useNavigate } from "react-router-dom";
+
 import { PATH_AUTH } from "@app/routes/paths";
-import { useDispatch, useSelector } from "react-redux";
 import { tryLogout } from "@app/redux/slices";
 import { RequestStatus } from "@app/constants";
 
@@ -33,7 +34,7 @@ const ProfileSettingMenu = () => {
 
   useEffect(() => {
     if (authStatus === RequestStatus.SUCCESS) {
-      navigate(PATH_AUTH.addMobileNumber);
+      navigate(PATH_AUTH.login);
     }
   }, [authStatus, navigate]);
 
@@ -88,7 +89,7 @@ const ProfileSettingMenu = () => {
         {settings.map((setting) => (
           <MenuItem
             key={setting}
-            onClick={setting === "Logout" ? handleLogout : handleCloseUserMenu}
+            onClick={setting === "Log Out" ? handleLogout : handleCloseUserMenu}
             // to={setting === "Profile" && PATH_PROFILE.completedOrders}
             component={Link}
             sx={{ width: "200px" }}

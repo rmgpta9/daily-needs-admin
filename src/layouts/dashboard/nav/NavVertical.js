@@ -1,22 +1,17 @@
+import { useLocation } from "react-router";
 import {
   Box,
   Stack,
   Drawer,
   useTheme,
-  Typography,
-  Button,
-  Divider,
 } from "@mui/material";
 
 import { NAV } from "@app/configs";
 import Scrollbar from "@app/components/scrollbar/Scrollbar";
-import NavSectionVertical from "@app/components/nav-section/vertical/NavSectionVertical";
-import { navConfig, navConfig2 } from "./config-navigation";
 import useResponsive from "@app/components/hooks/use-responsive";
-// import { UploadAvatar } from "@app/components/upload";
-import { Strings } from "@app/constants";
-import { SvgColor } from "@app/components/svg-color";
-import { useLocation } from "react-router";
+import NavSectionVertical from "@app/components/nav-section/vertical/NavSectionVertical";
+
+import { navConfig, navConfig2 } from "./config-navigation";
 
 // ----------------------------------------------------------------------
 
@@ -79,8 +74,8 @@ export default function NavVertical({ openNav, onCloseNav }) {
           sx: {
             zIndex: 0,
             width: NAV.W_DASHBOARD,
-            bgcolor: "#fff",
-            borderRightStyle: "dashed",
+            bgcolor: "rgb(252, 252, 253)",
+            borderRightStyle: "groove",
             position: "relative",
             display: openNav || !isMobile ? "visible" : "none",
           },

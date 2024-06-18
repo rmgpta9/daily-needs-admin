@@ -13,6 +13,8 @@ import { Dashboard } from "@app/pages/dashboard";
 import { Sales } from "@app/pages/sales";
 import { CustomersList, CustomersSummary } from "@app/pages/customers";
 import { OrdersList, OrdersSummary } from "@app/pages/orders";
+import { ProductsList } from "@app/pages/products";
+import { GeneralSettings } from "@app/pages/account";
 
 // ----------------------------------------------------------------------
 
@@ -87,6 +89,14 @@ export function Router() {
             {
               path: PATH_DASH.ordersSummary,
               element: <OrdersSummary />,
+            },
+            {
+              path: PATH_DASH.productsList,
+              element: <ProductsList />,
+            },
+            {
+              path: PATH_DASH.generalSettings,
+              element: <GeneralSettings />,
             },
           ],
         },

@@ -81,7 +81,7 @@ const ERROR = {
 };
 
 const COMMON = {
-  common: { black: "#000000", white: "#FFFFFF" },
+  common: { black: "#292929", white: "#FFFFFF" },
   primary: PRIMARY,
   secondary: SECONDARY,
   info: INFO,

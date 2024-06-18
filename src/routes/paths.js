@@ -34,4 +34,9 @@ export const PATH_DASH = {
   ordersList: path(ROOTS_DASH, "/sidebar/orders/ordersList"),
   ordersSummary: path(ROOTS_DASH, "/sidebar/orders/ordersSummary"),
 
+  products: path(ROOTS_DASH, "/sidebar/products"),
+  productsList: path(ROOTS_DASH, "/sidebar/products/productsList"),
+
+  account: path(ROOTS_DASH, "/sidebar/account"),
+  generalSettings: path(ROOTS_DASH, "/sidebar/account/generalSettings"),
 };

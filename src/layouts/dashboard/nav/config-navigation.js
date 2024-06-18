@@ -1,4 +1,4 @@
-import { PATH_DASH, PATH_PROFILE } from "@app/routes/paths";
+import { PATH_DASH } from "@app/routes/paths";
 import { Strings } from "@app/constants";
 import { SvgColor } from "@app/components/svg-color";
 // ----------------------------------------------------------------------
@@ -69,21 +69,36 @@ const navConfig = [
         path: PATH_DASH.ordersSummary,
       },
     ],
-  }
+  },
+  // Products
+  {
+    title: Strings.page_title.products,
+    path: PATH_DASH.products,
+    // icon: ICONS.profileSettings,
+    children: [
+      {
+        title: Strings.page_title.list,
+        path: PATH_DASH.productsList,
+      },
+    ],
+  },
+
+  // Account
+  {
+    title: Strings.page_title.account,
+    path: PATH_DASH.account,
+    // icon: ICONS.profileSettings,
+    children: [
+      {
+        title: Strings.page_title.generalSettings,
+        path: PATH_DASH.generalSettings,
+      },
+    ],
+  },
 ];
+
+
 const navConfig2 = [
-  // // Order Received
-  // {
-  //   title: Strings.page_title.orderReceived,
-  //   path: PATH_DASH.orderReceived,
-  //   icon: ICONS.orderReceived,
-  // },
-  // // My Purchase
-  // {
-  //   title: Strings.page_title.myPurchases,
-  //   path: PATH_DASH.myPurchases,
-  //   icon: ICONS.myPurchases,
-  // },
 ];
 
 export { navConfig, navConfig2 };

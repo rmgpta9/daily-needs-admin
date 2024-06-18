@@ -1,22 +1,21 @@
 import * as React from "react";
+import { useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { Outlet } from "react-router";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import Button from "@mui/material/Button";
-import { Link, useLocation } from "react-router-dom";
-
-import { Helmet } from "react-helmet-async";
-import { Outlet } from "react-router";
-import navConfig from "../config-navigation";
-import { Iconify } from "@app/components";
-import Main from "../Main";
-import ProfileSettingMenu from "./profile-setting-menu";
-import ListOnIconClick from "./list-on-icon-click";
 import { Stack, useTheme } from "@mui/material";
+
+import { Iconify } from "@app/components";
 import NavVertical from "@app/layouts/dashboard/nav/NavVertical";
+
+import Main from "../Main";
+import navConfig from "../config-navigation";
+import ProfileSettingMenu from "./profile-setting-menu";
 
 const pages = navConfig;
 
@@ -37,7 +36,7 @@ function TopNavBar() {
     <>
       <AppBar
         position="sticky"
-        sx={{ backgroundColor: "#ffff", color: "black" }}
+        // sx={{ backgroundColor: "#ffff", color: "black" }}
       >
         {/* ------------------------ Page Title ---------------------*/}
         <Helmet>
@@ -91,7 +90,9 @@ function TopNavBar() {
           </Toolbar>
         </Container>
       </AppBar>
-      <Outlet />
+      <Main>
+        <Outlet />
+      </Main>
     </>
   );
 }

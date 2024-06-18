@@ -28,6 +28,11 @@ const initialState = {
     data: [],
     error: {},
   },
+  changePassword: {
+    status: RequestStatus.IDLE,
+    data: [],
+    error: {},
+  },
 };
 
 export const authSlice = createSlice({
@@ -72,6 +77,15 @@ export const authSlice = createSlice({
       state.logout.status = RequestStatus.ERROR;
       state.logout.error = action.payload;
     },
+    changePassword: (state) => {
+      state.changePassword.status = RequestStatus.RUNNING;
+    },
+    changePasswordSuccess: (state) => {
+      state.changePassword.status = RequestStatus.SUCCESS;
+    },
+    changePasswordFailed: (state, action) => {
+      state.changePassword.status = RequestStatus.ERROR;
+    },
   },
 });
 
@@ -88,6 +102,9 @@ export const {
   tryLogout,
   logoutSuccess,
   logoutFailed,
+  changePassword,
+  changePasswordSuccess,
+  changePasswordFailed,
 } = authSlice.actions;
 
 export default authSlice.reducer;

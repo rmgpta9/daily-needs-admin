@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { Stack } from "@mui/material";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -11,13 +11,17 @@ function a11yProps(index) {
   };
 }
 
-export default function BasicTabs({ tabValue, tabs }) {
-  const [value, setValue] = React.useState(0);
+export default function BasicTabs({ defaultTab, tabValue, tabs }) {
+  const [value, setValue] = useState(defaultTab || 0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
     tabValue(newValue);
   };
+  useEffect(() => {
+    handleChange("", defaultTab || 0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultTab]);
 
   return (
     <Box

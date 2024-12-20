@@ -39,4 +39,8 @@ export const PATH_DASH = {
 
   account: path(ROOTS_DASH, "/sidebar/account"),
   generalSettings: path(ROOTS_DASH, "/sidebar/account/generalSettings"),
+
+  organization: path(ROOTS_DASH, "/sidebar/organization"),
+  organizationSettings: path(ROOTS_DASH, "/sidebar/organization/organizationSettings"),
+  team: path(ROOTS_DASH, "/sidebar/organization/team"),
 };

@@ -95,6 +95,22 @@ const navConfig = [
       },
     ],
   },
+  // Organization
+  {
+    title: Strings.page_title.organization,
+    path: PATH_DASH.organization,
+    // icon: ICONS.profileSettings,
+    children: [
+      {
+        title: Strings.page_title.generalSettings,
+        path: PATH_DASH.organizationSettings,
+      },
+      {
+        title: Strings.page_title.team,
+        path: PATH_DASH.team,
+      },
+    ],
+  },
 ];
 
 

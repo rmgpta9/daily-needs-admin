@@ -14,14 +14,11 @@ import { Iconify } from "@app/components";
 import NavVertical from "@app/layouts/dashboard/nav/NavVertical";
 
 import Main from "../Main";
-import navConfig from "../config-navigation";
 import ProfileSettingMenu from "./profile-setting-menu";
 
-const pages = navConfig;
 
 function TopNavBar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
-  const location = useLocation();
   const theme = useTheme();
 
   const handleOpenNavMenu = (event) => {

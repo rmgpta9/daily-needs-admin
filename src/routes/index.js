@@ -15,6 +15,11 @@ import { CustomersList, CustomersSummary } from "@app/pages/customers";
 import { OrdersList, OrdersSummary } from "@app/pages/orders";
 import { ProductsList } from "@app/pages/products";
 import { GeneralSettings } from "@app/pages/account";
+import {
+  OrganizationGeneralSettings,
+  OrganizationTabs,
+} from "@app/pages/organization";
+import { Team } from "@app/pages/organization";
 
 // ----------------------------------------------------------------------
 
@@ -97,6 +102,20 @@ export function Router() {
             {
               path: PATH_DASH.generalSettings,
               element: <GeneralSettings />,
+            },
+            {
+              path: PATH_DASH.organization,
+              element: <OrganizationTabs />,
+              children: [
+                {
+                  path: PATH_DASH.organizationSettings,
+                  element: <OrganizationGeneralSettings />,
+                },
+                {
+                  path: PATH_DASH.team,
+                  element: <Team />,
+                },
+              ],
             },
           ],
         },
